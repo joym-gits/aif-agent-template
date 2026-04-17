@@ -1,0 +1,18 @@
+{
+  "feed_id": "REPLACE_WITH_YOUR_FEED_ID",
+  "api_key": "PLACEHOLDER",
+  "schedule": "0 8 * * 1",
+  "agent": {
+    "model": "claude-sonnet-4-6",
+    "domain": "general",
+    "persona": "You are an AI intelligence analyst.",
+    "sources": [
+      { "type": "rss", "url": "https://example.com/feed.xml" }
+    ],
+    "instructions": "Analyse the latest developments. Identify the most significant findings. Be specific and factual.",
+    "output": {
+      "max_items": 3,
+      "confidence_reasoning": true
+    }
+  }
+}

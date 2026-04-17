@@ -1,0 +1,15 @@
+{
+  "name": "my-aif-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "My AIF agent — publishes AI intelligence items on a schedule",
+  "scripts": {
+    "init": "aif-agent init",
+    "test": "aif-agent test",
+    "start": "aif-agent start",
+    "run-now": "node node_modules/.bin/aif-agent start"
+  },
+  "dependencies": {
+    "aif-agent-runner": "^0.1.0"
+  }
+}

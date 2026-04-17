@@ -1,0 +1,45 @@
+# Runs your AIF agent on a schedule and publishes items to your feed.
+#
+# Setup:
+#   1. Fork this template repo
+#   2. Settings → Secrets → add ANTHROPIC_API_KEY and AIF_API_KEY
+#   3. Edit aif-agent.config.json with your feed_id, sources, instructions
+#   4. Commit. The cron below fires automatically.
+
+name: Publish AIF items
+
+on:
+  schedule:
+    - cron: "0 8 * * 1"
+  workflow_dispatch: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install
+        run: npm install
+
+      - name: Inject API key
+        env:
+          AIF_API_KEY: ${{ secrets.AIF_API_KEY }}
+        run: |
+          node -e "
+            const fs = require('fs');
+            const c = JSON.parse(fs.readFileSync('aif-agent.config.json'));
+            c.api_key = process.env.AIF_API_KEY;
+            fs.writeFileSync('aif-agent.config.json', JSON.stringify(c, null, 2));
+          "
+
+      - name: Run agent
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AIF_BACKEND_URL: https://aif-backend-364107123829.us-central1.run.app
+        run: npx aif-agent start --run-now || node node_modules/aif-agent-runner/dist/index.js --run-now
